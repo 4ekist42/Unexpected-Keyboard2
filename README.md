@@ -1,54 +1,96 @@
-# Unexpected Keyboard [<img src="https://hosted.weblate.org/widget/unexpected-keyboard/svg-badge.svg" alt="État de la traduction" />](https://hosted.weblate.org/engage/unexpected-keyboard/)
+# Unexpected Keyboard 2
 
----
+Форк [Unexpected Keyboard](https://github.com/Julow/Unexpected-Keyboard) с клавишами для хранения коротких секретов прямо в раскладке и их незаметного удаления.
 
-⚠️ Google wants to kill the open-source Android community.
+> ⚠️ Это неофициальный форк. Оригинальный проект развивается отдельно: [Julow/Unexpected-Keyboard](https://github.com/Julow/Unexpected-Keyboard).
 
-See [keepandroidopen.org](https://keepandroidopen.org/) and the [F-Droid blog](https://f-droid.org/en/2025/09/29/google-developer-registration-decree.html).
+## Идея
 
----
+В Unexpected Keyboard уже есть пользовательские клавиши для быстрого ввода произвольных строк. Форк добавляет **клавиши удаления**: нажатие одной клавиши стирает сохранённые значения всех пользовательских клавиш.
 
-<p align="center">
-<img src="./logo.hex.svg" alt="logo" width="250"/>
-</p>
+Основной сценарий - хранить в клавиатуре пароли или их части и иметь возможность быстро, удобно, незаметно удалить эти данные.
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80">](https://f-droid.org/packages/juloo.keyboard2/)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-     alt="Get it on Google Play"
-     height="80">](https://play.google.com/store/apps/details?id=juloo.keyboard2)
+## Демо
 
-Lightweight and privacy-conscious virtual keyboard for Android.
+[▶ Смотреть демонстрацию (sample.mp4)](./sample.mp4)
 
-https://github.com/Julow/Unexpected-Keyboard/assets/2310568/28f8f6fe-ac13-46f3-8c5e-d62443e16d0d
+## Возможности
 
-The main feature is that you can type more characters by swiping the keys towards the corners.
+- Любая клавиша может стать клавишей удаления.
+- Для клавиши удаления можно выбрать любой отображаемый символ или текст.
+- Удаление стирает сохраненные значения, а не просто скрывает клавиши.
+- Есть режим **Visual save** — сохранить внешний вид клавиатуры после удаления.
+- Есть режим **показывать только на экране блокировки**.
 
-This application was originally designed for programmers using Termux.
-Now perfect for everyday use.
+## Как создать клавишу удаления
 
-This application contains no ads and is open source.
+1. Откройте **Настройки → Добавить клавиши на клавиатуру → Добавить пользовательские клавиши**.
+2. Добавьте новую клавишу или измените существующую.
+3. Введите отображаемый текст клавиши. При необходимости используйте формат `текст:значение`.
+4. Включите **This key is a deletion key**.
+5. Нажмите **OK**.
 
-Usage: to apply the symbols located in the corners of each key, slide your finger in the direction of the symbols. For example, the Settings are opened by sliding in the left down corner.
+Клавиша будет сохранена как:
 
-| <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Screenshot-1" /> | <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Screenshot-2"/> | <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Screenshot-3"/> |
-| --- | --- | --- |
-| <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="Screenshot-4" /> | <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" alt="Screenshot-5" /> | <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" alt="Screenshot-6" /> |
+```text
+текст:delete_custom_keys
+```
 
-## Help translate the application
+При нажатии она удаляет значения всех пользовательских клавиш.
 
-Improve the application translations [using Weblate](https://hosted.weblate.org/engage/unexpected-keyboard/).
+## Режимы
 
-[<img src="https://hosted.weblate.org/widget/unexpected-keyboard/multi-auto.svg" alt="État de la traduction" />](https://hosted.weblate.org/engage/unexpected-keyboard/)
+### Visual save
 
-## Contributing
+**Включён по умолчанию.**
 
-For instructions on building the application, see
-[Contributing](CONTRIBUTING.md).
+После удаления клавиши остаются на клавиатуре, но от их значения остаётся только видимая часть.
 
-## Acknowledgement
+Для обычных строковых клавиш клавиатура показывает не более 3 символов. Например, если значение было `PIN1234`, на клавише видно `PIN`; после удаления сохранённым останется только `PIN`, а остальная часть значения будет стёрта.
 
-The spell checking feature has been funded through through [NGI Mobifree Fund](https://nlnet.nl/mobifree), a fund established by [NLnet](https://nlnet.nl) with financial support from the European Commission's [Next Generation Internet](https://ngi.eu) program. Learn more at the [NLnet project page](https://nlnet.nl/project/UnexpectedKeyboard).
+Если использовался формат `текст:значение`, после удаления останется только `текст`.
 
-[<img src="https://nlnet.nl/logo/banner.png" alt="NLnet foundation logo" width="20%" />](https://nlnet.nl)
+Так внешний вид клавиатуры не меняется, но полные сохранённые значения исчезают.
+
+### Visual save выключен
+
+Все пользовательские клавиши удаляются полностью. Клавиатура обновится сразу, и сохранённых значений не останется.
+
+### Показывать только на экране блокировки
+
+Пользовательские клавиши отображаются только при заблокированном экране и скрываются при вводе в приложениях.
+
+Это удобно, меньше риска случайно задеть клавишу стирания.
+
+## Сценарий использования: GrapheneOS и MFA PIN
+
+Пример:
+
+1. Создай пару клавиш - одна с паролем, другая для удаления.
+2. Включи **Show custom keys only on the lock screen**.
+3. Используй эти клавишу с паролем на экране блокировки.
+4. При необходимости нажми клавишу удаления.
+5. Теперь если ты хранил пароль только в клавиатуре, восстановить его будет крайне проблематично или невозможно
+
+Так клавиши не показываются при обычном вводе в приложениях, а сохранённые секреты можно быстро удалить.
+
+## Сборка
+
+Инструкции по сборке находятся в [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Кратко:
+
+```bash
+./gradlew assembleRelease
+```
+
+## Оригинальный проект
+
+- Исходный код: [https://github.com/Julow/Unexpected-Keyboard](https://github.com/Julow/Unexpected-Keyboard)
+- Лицензия: GPLv3, как у оригинального проекта.
+
+## Ссылки
+
+- Telegram-канал: [@chekist42](https://t.me/chekist42)
+- Демо-видео: [sample.mp4](./sample.mp4)
+- Оригинальный проект: [Julow/Unexpected-Keyboard](https://github.com/Julow/Unexpected-Keyboard)
