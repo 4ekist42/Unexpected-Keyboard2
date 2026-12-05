@@ -10,6 +10,7 @@ import android.inputmethodservice.InputMethodService;
 import android.os.Build.VERSION;
 import android.os.Handler;
 import android.os.IBinder;
+import android.os.UserManager;
 import android.preference.PreferenceManager;
 import android.text.InputType;
 import android.util.Log;
@@ -137,6 +138,7 @@ public class Keyboard2 extends InputMethodService
     Config.initGlobalConfig(prefs, getResources(),
         _foldStateTracker.isUnfolded(), _dictionaries);
     _config = Config.globalConfig();
+    _config.cleanup_pending_custom_keys(get_settings_prefs_or_null());
     Receiver recvr = this.new Receiver();
     _suggestions = new Suggestions(recvr, _config);
     _keyeventhandler = new KeyEventHandler(_config, recvr, _suggestions);
@@ -173,6 +175,26 @@ public class Keyboard2 extends InputMethodService
   {
     KeyguardManager km = (KeyguardManager)getSystemService(KEYGUARD_SERVICE);
     return km != null && km.isKeyguardLocked();
+  }
+
+  /** The settings screen uses credential-protected storage, which is not
+      available while the device is locked after a reboot. */
+  private SharedPreferences get_settings_prefs_or_null()
+  {
+    if (VERSION.SDK_INT >= 24)
+    {
+      UserManager um = (UserManager)getSystemService(USER_SERVICE);
+      if (um == null || !um.isUserUnlocked())
+        return null;
+    }
+    try
+    {
+      return PreferenceManager.getDefaultSharedPreferences(this);
+    }
+    catch (Exception _e)
+    {
+      return null;
+    }
   }
 
   private void refreshSubtypeImm()
@@ -269,6 +291,7 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onStartInputView(EditorInfo info, boolean restarting)
   {
+    _config.cleanup_pending_custom_keys(get_settings_prefs_or_null());
     _config.editor_config.refresh(info, getResources());
     refresh_config();
     _currentSpecialLayout = refresh_special_layout();
@@ -530,8 +553,7 @@ public class Keyboard2 extends InputMethodService
           break;
 
         case DELETE_CUSTOM_KEYS:
-          _config.delete_custom_keys(
-              PreferenceManager.getDefaultSharedPreferences(Keyboard2.this));
+          _config.delete_custom_keys(get_settings_prefs_or_null());
           refresh_config();
           _keyboard_layout_view.setKeyboard(current_layout());
           break;

@@ -241,17 +241,63 @@ public final class Config
     _prefs.edit().putBoolean("clipboard_history_enabled", e).apply();
   }
 
+  /** Set when custom keys are deleted before the credential-protected settings
+      storage is available, which happens on the lock screen after a reboot. */
+  static final String PENDING_CUSTOM_KEYS_CLEANUP = "pending_custom_keys_cleanup";
+
   /** Delete the values of all user-defined custom keys. Depending on
       [custom_keys_keep_visual], the visible labels are kept.
       [settings_prefs] is the preference store used by the settings screen,
       which is different from the store used by the keyboard on recent Android
-      versions. Both must be cleared. */
+      versions. Both must be cleared. It is [null] while the device is locked
+      after a reboot. */
   public void delete_custom_keys(SharedPreferences settings_prefs)
   {
     CustomExtraKeysPreference.delete_all(_prefs, custom_keys_keep_visual);
-    if (settings_prefs != _prefs)
-      CustomExtraKeysPreference.delete_all(settings_prefs, custom_keys_keep_visual);
+    if (settings_prefs != null && settings_prefs != _prefs)
+    {
+      try
+      {
+        CustomExtraKeysPreference.delete_all(settings_prefs, custom_keys_keep_visual);
+        _prefs.edit().remove(PENDING_CUSTOM_KEYS_CLEANUP).apply();
+      }
+      catch (Exception _e)
+      {
+        // Credential-protected storage is still unavailable.
+        _prefs.edit().putBoolean(PENDING_CUSTOM_KEYS_CLEANUP, true).commit();
+      }
+    }
+    else if (settings_prefs == null)
+    {
+      _prefs.edit().putBoolean(PENDING_CUSTOM_KEYS_CLEANUP, true).commit();
+    }
     extra_keys_custom = CustomExtraKeysPreference.get(_prefs);
+  }
+
+  /** Finish a deletion that happened while the settings storage was unavailable.
+      The keyboard storage is the source of truth and is copied to the settings
+      storage once the user is unlocked. */
+  public void cleanup_pending_custom_keys(SharedPreferences settings_prefs)
+  {
+    if (!_prefs.getBoolean(PENDING_CUSTOM_KEYS_CLEANUP, false))
+      return;
+    if (settings_prefs == null || settings_prefs == _prefs)
+      return;
+    try
+    {
+      String value = _prefs.getString(CustomExtraKeysPreference.KEY, null);
+      SharedPreferences.Editor e = settings_prefs.edit();
+      if (value == null)
+        e.remove(CustomExtraKeysPreference.KEY);
+      else
+        e.putString(CustomExtraKeysPreference.KEY, value);
+      e.commit();
+      _prefs.edit().remove(PENDING_CUSTOM_KEYS_CLEANUP).apply();
+    }
+    catch (Exception _e)
+    {
+      // Still locked, retry on the next input view.
+    }
   }
 
   private float get_dip_pref(DisplayMetrics dm, String pref_name, float def)
