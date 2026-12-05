@@ -35,7 +35,8 @@ public final class LayoutModifier
     // layout.
     extra_keys.put(KeyValue.CONFIG, KeyboardData.PreferredPos.ANYWHERE);
     extra_keys.putAll(globalConfig.extra_keys_param);
-    extra_keys.putAll(globalConfig.extra_keys_custom);
+    if (!globalConfig.custom_keys_only_on_lock_screen || globalConfig.is_lockscreen)
+      extra_keys.putAll(globalConfig.extra_keys_custom);
     // Number row and numpads are added after the modification pass to allow
     // removing the number keys from the main layout.
     KeyboardData.Row added_number_row = null;

@@ -26,6 +26,7 @@ public final class KeyValue implements Comparable<KeyValue>
     SWITCH_VOICE_TYPING_CHOOSER,
     HIDE_SELF,
     CHANGE_DICTIONARY,
+    DELETE_CUSTOM_KEYS,
   }
 
   // Must be evaluated in the reverse order of their values.
@@ -663,7 +664,11 @@ public final class KeyValue implements Comparable<KeyValue>
       case "complete_emoji": return statefulKey(Stateful.Complete_emoji);
       case "hide_self": return eventKey("⊻", Event.HIDE_SELF, FLAG_SMALLER_FONT);
       case "change_dictionary": return eventKey(0xE01D, Event.CHANGE_DICTIONARY, 0);
-
+      /* Remove the values of all user-defined custom keys. When visual save is
+         enabled, the deletion key itself is kept so it can be used again. */
+      case "delete_custom_keys":
+      case "clear_custom_keys":
+        return eventKey("Clear", Event.DELETE_CUSTOM_KEYS, FLAG_SMALLER_FONT);
       /* Key events */
       case "esc": return keyeventKey("Esc", KeyEvent.KEYCODE_ESCAPE, FLAG_SMALLER_FONT);
       case "enter": return ENTER;

@@ -192,6 +192,7 @@ Value                  | Meaning
 `shareText`            | Emit a share Intent for the selected text. **Oddity:** This is in CamelCase.
 `hide_self`            | Hide the keyboard.
 `change_dictionary`    | Open the dialog for changing dictionary.
+`delete_custom_keys`   | Delete the values of all keys added in "Add custom keys". Keys that use this value are kept. When "Visual save" is enabled, each key is kept with its visible label only; otherwise all custom keys are removed. Also available as `clear_custom_keys`. Any legend can be used, for example `X:delete_custom_keys`.
 
 ## Suggestions
 

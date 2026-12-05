@@ -5,6 +5,8 @@
     <PreferenceScreen android:title="@string/pref_extra_keys_title">
       <PreferenceCategory android:title="@string/pref_extra_keys_custom">
         <juloo.keyboard2.prefs.CustomExtraKeysPreference/>
+        <CheckBoxPreference android:key="custom_keys_only_on_lock_screen" android:title="@string/pref_custom_keys_lock_screen_title" android:summary="@string/pref_custom_keys_lock_screen_summary" android:defaultValue="false"/>
+        <CheckBoxPreference android:key="custom_keys_keep_visual" android:title="@string/pref_custom_keys_keep_visual_title" android:summary="@string/pref_custom_keys_keep_visual_summary" android:defaultValue="true"/>
       </PreferenceCategory>
       <juloo.keyboard2.prefs.ExtraKeysPreference android:title="@string/pref_extra_keys_internal"/>
     </PreferenceScreen>

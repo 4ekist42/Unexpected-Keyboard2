@@ -24,6 +24,26 @@ public class KeyValueTest
   }
 
   @Test
+  public void delete_custom_keys()
+  {
+    KeyValue kv = KeyValue.getSpecialKeyByName("delete_custom_keys");
+    assertEquals(KeyValue.Kind.Event, kv.getKind());
+    assertEquals(KeyValue.Event.DELETE_CUSTOM_KEYS, kv.getEvent());
+    assertEquals(kv, KeyValue.getSpecialKeyByName("clear_custom_keys"));
+    KeyValue custom_legend = KeyValue.getKeyByName("X:delete_custom_keys");
+    assertEquals(KeyValue.Event.DELETE_CUSTOM_KEYS, custom_legend.getEvent());
+    assertEquals("X", custom_legend.getString());
+  }
+
+  @Test
+  public void custom_key_labels()
+  {
+    assertEquals("abc", KeyValue.getKeyByName("abc").getString());
+    assertEquals("se", KeyValue.getKeyByName("se:abcdefghij").getString());
+    assertEquals("a:b", KeyValue.getKeyByName(":str:'a:b'").getString());
+  }
+
+  @Test
   public void numpad_script()
   {
     assertEquals(apply_numpad_script("hindu-arabic"), "٠١٢٣٤٥٦٧٨٩");

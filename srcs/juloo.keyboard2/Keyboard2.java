@@ -1,5 +1,6 @@
 package juloo.keyboard2;
 
+import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -9,6 +10,7 @@ import android.inputmethodservice.InputMethodService;
 import android.os.Build.VERSION;
 import android.os.Handler;
 import android.os.IBinder;
+import android.preference.PreferenceManager;
 import android.text.InputType;
 import android.util.Log;
 import android.util.LogPrinter;
@@ -22,9 +24,7 @@ import android.widget.LinearLayout;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.dict.DictionariesActivity;
@@ -169,6 +169,12 @@ public class Keyboard2 extends InputMethodService
     return (InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
   }
 
+  private boolean is_lockscreen()
+  {
+    KeyguardManager km = (KeyguardManager)getSystemService(KEYGUARD_SERVICE);
+    return km != null && km.isKeyguardLocked();
+  }
+
   private void refreshSubtypeImm()
   {
     _config.shouldOfferVoiceTyping = true;
@@ -226,6 +232,7 @@ public class Keyboard2 extends InputMethodService
   {
     int prev_theme = _config.theme;
     _config.refresh(getResources(), _foldStateTracker.isUnfolded(), _dictionaries);
+    _config.is_lockscreen = is_lockscreen();
     refresh_current_dictionary();
     // Refreshing the theme config requires re-creating the views
     if (prev_theme != _config.theme)
@@ -357,6 +364,7 @@ public class Keyboard2 extends InputMethodService
     refreshSubtypeImm();
     refresh_current_dictionary();
     refresh_candidates_view();
+    _config.is_lockscreen = is_lockscreen();
     _keyboard_layout_view.setKeyboard(current_layout());
   }
 
@@ -519,6 +527,13 @@ public class Keyboard2 extends InputMethodService
 
         case CHANGE_DICTIONARY:
           new DictionarySwitcher(Keyboard2.this, _dictionaries, this).choose();
+          break;
+
+        case DELETE_CUSTOM_KEYS:
+          _config.delete_custom_keys(
+              PreferenceManager.getDefaultSharedPreferences(Keyboard2.this));
+          refresh_config();
+          _keyboard_layout_view.setKeyboard(current_layout());
           break;
       }
     }

@@ -32,6 +32,12 @@
     <string name="pref_numpad_layout_e_low_first">Low digits first</string>
     <string name="pref_extra_keys_title">Add keys to the keyboard</string>
     <string name="pref_extra_keys_custom">Add custom keys</string>
+    <string name="pref_custom_keys_lock_screen_title">Show custom keys only on the lock screen</string>
+    <string name="pref_custom_keys_lock_screen_summary">Custom keys are hidden when typing in apps.</string>
+    <string name="pref_custom_keys_keep_visual_title">Visual save</string>
+    <string name="pref_custom_keys_keep_visual_summary">Keep deleted keys visible with only their visible label. Otherwise all custom keys are removed.</string>
+    <string name="pref_custom_key_delete_checkbox">This key is a deletion key</string>
+    <string name="pref_custom_key_help">A deletion key deletes all custom keys when pressed. The text you type is shown on the keyboard.</string>
     <string name="pref_extra_keys_internal">Select keys to add to the keyboard</string>
     <string name="pref_category_suggestions">Suggestions</string>
     <string name="pref_suggestions_title">Suggestions</string>
@@ -123,6 +129,7 @@
     <string name="key_descr_compose">Compose</string>
     <string name="key_descr_switch_greekmath">Greek &amp; math symbols</string>
     <string name="key_descr_change_method">Switch keyboard</string>
+    <string name="key_descr_delete_custom_keys">Delete all custom keys</string>
     <string name="key_descr_voice_typing">Voice typing</string>
     <string name="key_descr_copy">Copy</string>
     <string name="key_descr_paste">Paste</string>

@@ -77,6 +77,12 @@ public final class Config
   public int clipboard_history_duration;
   public boolean space_bar_auto_complete;
   public boolean physical_keyboard_hide;
+  /** Whether the custom keys should only be shown on the lock screen. */
+  public boolean custom_keys_only_on_lock_screen;
+  /** Whether deleting custom keys should keep their visible labels. */
+  public boolean custom_keys_keep_visual;
+  /** Whether the lock screen is currently displayed. Set by [Keyboard2]. */
+  public boolean is_lockscreen;
 
   // Dynamically set
   /** Configuration options implied by the connected editor. */
@@ -203,6 +209,8 @@ public final class Config
     clipboard_history_duration = Integer.parseInt(_prefs.getString("clipboard_history_duration", "5"));
     space_bar_auto_complete = _prefs.getBoolean("space_bar_auto_complete", false);
     physical_keyboard_hide = _prefs.getString("physical_keyboard_behavior", "hide").equals("hide");
+    custom_keys_only_on_lock_screen = _prefs.getBoolean("custom_keys_only_on_lock_screen", false);
+    custom_keys_keep_visual = _prefs.getBoolean("custom_keys_keep_visual", true);
     float screen_width_dp = dm.widthPixels / dm.density;
     wide_screen = screen_width_dp >= WIDE_DEVICE_THRESHOLD;
     split_layout = get_split_layout();
@@ -231,6 +239,19 @@ public final class Config
   {
     clipboard_history_enabled = e;
     _prefs.edit().putBoolean("clipboard_history_enabled", e).apply();
+  }
+
+  /** Delete the values of all user-defined custom keys. Depending on
+      [custom_keys_keep_visual], the visible labels are kept.
+      [settings_prefs] is the preference store used by the settings screen,
+      which is different from the store used by the keyboard on recent Android
+      versions. Both must be cleared. */
+  public void delete_custom_keys(SharedPreferences settings_prefs)
+  {
+    CustomExtraKeysPreference.delete_all(_prefs, custom_keys_keep_visual);
+    if (settings_prefs != _prefs)
+      CustomExtraKeysPreference.delete_all(settings_prefs, custom_keys_keep_visual);
+    extra_keys_custom = CustomExtraKeysPreference.get(_prefs);
   }
 
   private float get_dip_pref(DisplayMetrics dm, String pref_name, float def)

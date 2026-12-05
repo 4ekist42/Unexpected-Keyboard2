@@ -65,6 +65,7 @@ public class ExtraKeysPreference extends PreferenceCategory
     "end",
     "switch_greekmath",
     "change_method",
+    "delete_custom_keys",
     "capslock",
     "copy",
     "paste",
@@ -155,6 +156,7 @@ public class ExtraKeysPreference extends PreferenceCategory
     {
       case "capslock": id = R.string.key_descr_capslock; break;
       case "change_method": id = R.string.key_descr_change_method; break;
+      case "delete_custom_keys": id = R.string.key_descr_delete_custom_keys; break;
       case "compose": id = R.string.key_descr_compose; break;
       case "copy": id = R.string.key_descr_copy; break;
       case "cut": id = R.string.key_descr_cut; break;
